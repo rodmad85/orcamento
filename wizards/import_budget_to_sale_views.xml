@@ -9,7 +9,7 @@
                 <div class="oe_inline" style="width: 100%%;">
                     <field name="line_ids" nolabel="1">
                         <tree limit="100">
-                            <field name="select" invisible="1"/>
+                            <field name="select"/>
                             <button name="action_toggle_select" type="object"
                                     string=" " icon="fa-check-square-o"
                                     attrs="{'invisible': [('select', '=', False)]}"/>

@@ -208,7 +208,6 @@ class MrpRoutingWorkcenter(models.Model):
         string='Terceiros',
         related='workcenter_id.is_terceiro',
         store=False,
-        readonly=True,
     )
 
     @api.depends('custo_hora', 'time_cycle', 'time_cycle_hours')
