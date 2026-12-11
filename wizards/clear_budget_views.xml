@@ -5,7 +5,6 @@
         <field name="model">orca.budget.clear.wizard</field>
         <field name="arch" type="xml">
             <form string="Limpar Seleção de Orçamento">
-                <field name="select" invisible="1"/>
                 <footer>
                     <button name="action_confirm_clear" type="object" string="Confirmar"
                             class="btn-primary"/>
