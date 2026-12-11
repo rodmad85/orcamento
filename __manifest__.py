@@ -24,7 +24,6 @@
         'wizards/create_purchase_order_views.xml',
         'wizards/import_budget_to_sale_views.xml',
         'wizards/clear_budget_views.xml',
-        'wizards/clear_budget_wizard.py',
         'views/purchase_list_views.xml',
         'views/sale.xml',
         'views/mrp_bom_views.xml',
