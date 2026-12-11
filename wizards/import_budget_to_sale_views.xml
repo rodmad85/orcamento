@@ -9,6 +9,7 @@
                 <div class="oe_inline" style="width: 100%%;">
                     <field name="line_ids" nolabel="1">
                         <tree limit="100">
+                            <field name="select"/>
                             <field name="name"/>
                             <field name="partner_id"/>
                             <field name="meio"/>

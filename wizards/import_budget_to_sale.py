@@ -28,6 +28,7 @@ class ImportBudgetToSaleLine(models.TransientModel):
 
     wizard_id = fields.Many2one('wizard.import.budget.to.sale', string='Wizard', required=True, ondelete='cascade')
     budget_id = fields.Many2one('orca.budget', string='Orçamento', required=True)
+    select = fields.Boolean(string='Selecionar', default=False)
     name = fields.Char(string='Orçamento', related='budget_id.name', readonly=True, store=False)
     partner_id = fields.Many2one('res.partner', string='Cliente', related='budget_id.partner_id', readonly=True)
     meio = fields.Selection(related='budget_id.meio', string='Meio', readonly=True)
@@ -66,8 +67,11 @@ class ImportBudgetToSale(models.TransientModel):
         self.ensure_one()
         if not self.sale_order_id:
             raise UserError('Pedido de venda não encontrado.')
+        lines = self.line_ids.filtered(lambda l: l.select and l.budget_id)
+        if not lines:
+            raise UserError('Selecione um orçamento para importar.')
         order = self.sale_order_id
-        for line in self.line_ids.filtered(lambda l: l.budget_id):
+        for line in lines:
             budget = line.budget_id
             for material_line in budget.material_line_ids:
                 mo_valor = material_line.custo_horas
