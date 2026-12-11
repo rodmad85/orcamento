@@ -9,6 +9,13 @@
                 <div class="oe_inline" style="width: 100%%;">
                     <field name="line_ids" nolabel="1">
                         <tree limit="100">
+                            <field name="select"/>
+                            <button name="action_toggle_select" type="object"
+                                    string=" " icon="fa-check-square-o"
+                                    attrs="{'invisible': [('select', '=', False)]}"/>
+                            <button name="action_toggle_select" type="object"
+                                    string=" " icon="fa-square-o"
+                                    attrs="{'invisible': [('select', '=', True)]}"/>
                             <field name="name"/>
                             <field name="partner_id"/>
                             <field name="meio"/>
