@@ -15,7 +15,7 @@
                 </group>
                 <field name="partner_ids" nolabel="1" string="Fornecedores Disponíveis">
                     <tree create="0" delete="0">
-                        <button name="select_partner" type="object" icon="fa-arrow-right" class="btn-link"/>
+                        <button name="select_partner" type="object" icon="fa-arrow-right" title="Selecionar" class="btn-link"/>
                         <field name="partner_id" string="Fornecedor"/>
                         <field name="ultimo_fornecedor" string="Último Fornecedor"/>
                         <field name="ultima_data_compra" string="Data"/>
