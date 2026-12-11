@@ -380,6 +380,76 @@ class OrcaConfig(models.TransientModel):
         )
         return res
 
+    def action_import_budget(self):
+        """Importa orçamentos selecionados para o pedido de venda.
+        
+        Este método:
+        1. Busca orçamentos com 'select' marcado e 'importado_vendas' = False
+        2. Importa todas as linhas de material para o pedido de venda
+        3. Marca os orçamentos como importados para vendas
+        4. Limpa o campo 'select' após a importação
+        """
+        self.ensure_one()
+        # Busca orçamentos selecionados que ainda não foram importados
+        budgets = self.env['orca.budget'].search([('select', '=', True), ('importado_vendas', '=', False)])
+        if not budgets:
+            raise UserError('Selecione um ou mais orçamentos para importar.')
+        
+        order = self
+        for budget in budgets:
+            # Importar linhas do orçamento para o pedido de venda
+            for material_line in budget.material_line_ids:
+                mo_valor = material_line.custo_horas
+                mo = int(material_line.total_horas) if material_line.total_horas else 0
+                vals = {
+                    'order_id': order.id,
+                    'product_id': material_line.product_id.id,
+                    'name': material_line.product_id.display_name,
+                    'product_uom_qty': material_line.quantity,
+                    'product_uom': material_line.product_id.uom_id.id,
+                    'mp': material_line.custo_mp_comercial_total,
+                    'mo_valor': mo_valor,
+                    'mo': mo,
+                    'mo_total': mo * mo_valor,
+                    'terc': material_line.custo_terceiros,
+                }
+                self.env['sale.order.line'].create(vals)
+            
+            # Marcar como importado para vendas e limpar seleção
+            budget.importado_vendas = True
+            budget.select = False
+        
+        return {'type': 'ir.actions.act_window_close'}
+    
+    def action_clear_budget(self):
+        """Limpa o campo de seleção de todos os orçamentos.
+        
+        Mostra uma confirmação ao usuário antes de limpar a seleção.
+        """
+        self.ensure_one()
+        # Busca orçamentos não importados com seleção marcada
+        budgets = self.env['orca.budget'].search([('importado_vendas', '=', False), ('select', '=', True)])
+        
+        if not budgets:
+            return {
+                'type': 'ir.actions.client',
+                'tag': 'display_notification',
+                'params': {
+                    'title': 'Aviso',
+                    'message': 'Nenhum orçamento selecionado para limpar.',
+                    'type': 'info',
+                    'sticky': False,
+                }
+            }
+        
+        # Retornar ação para janela de confirmação
+        return {
+            'type': 'ir.actions.act_window',
+            'res_model': 'orca.budget.clear.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+        }
+
 
 class OrcaImpostos(models.Model):
     _name = "orca.impostos"

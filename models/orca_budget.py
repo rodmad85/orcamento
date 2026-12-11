@@ -33,6 +33,7 @@ class OrcaBudget(models.Model):
 
     lista_compras_importada = fields.Boolean(string='Lista de Compras Importada')
     importado_vendas = fields.Boolean(string='Importado para Vendas')
+    select = fields.Boolean(string='Selecionar', default=False)
 
     material_line_ids = fields.One2many('orca.material.line', 'budget_id', string='Lista de Materiais')
 
