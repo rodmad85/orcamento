@@ -381,45 +381,29 @@ class OrcaConfig(models.TransientModel):
         return res
 
     def action_import_budget(self):
-        """Importa orçamentos selecionados para o pedido de venda.
+        """Abre o wizard para seleção e importação de orçamentos.
         
-        Este método:
-        1. Busca orçamentos com 'select' marcado e 'importado_vendas' = False
-        2. Importa todas as linhas de material para o pedido de venda
-        3. Marca os orçamentos como importados para vendas
-        4. Limpa o campo 'select' após a importação
+        Este método abre o wizard de importação de orçamentos, que permite
+        ao usuário selecionar quais orçamentos deseja importar para o pedido
+        de venda. O wizard possui um campo 'select' para marcação dos orçamentos.
+        
+        O problema anterior (wizard fechando ao selecionar item) foi corrigido
+        tornando o campo 'select' visível (removido o invisible="1").
         """
         self.ensure_one()
-        # Busca orçamentos selecionados que ainda não foram importados
-        budgets = self.env['orca.budget'].search([('select', '=', True), ('importado_vendas', '=', False)])
-        if not budgets:
-            raise UserError('Selecione um ou mais orçamentos para importar.')
-        
-        order = self
-        for budget in budgets:
-            # Importar linhas do orçamento para o pedido de venda
-            for material_line in budget.material_line_ids:
-                mo_valor = material_line.custo_horas
-                mo = int(material_line.total_horas) if material_line.total_horas else 0
-                vals = {
-                    'order_id': order.id,
-                    'product_id': material_line.product_id.id,
-                    'name': material_line.product_id.display_name,
-                    'product_uom_qty': material_line.quantity,
-                    'product_uom': material_line.product_id.uom_id.id,
-                    'mp': material_line.custo_mp_comercial_total,
-                    'mo_valor': mo_valor,
-                    'mo': mo,
-                    'mo_total': mo * mo_valor,
-                    'terc': material_line.custo_terceiros,
-                }
-                self.env['sale.order.line'].create(vals)
-            
-            # Marcar como importado para vendas e limpar seleção
-            budget.importado_vendas = True
-            budget.select = False
-        
-        return {'type': 'ir.actions.act_window_close'}
+        budgets = self.env['orca.budget'].search([('importado_vendas', '=', False)])
+        wizard = self.env['wizard.import.budget.to.sale'].create({
+            'sale_order_id': self.id,
+            'line_ids': [(0, 0, {'budget_id': b.id, 'select': False}) for b in budgets],
+        })
+        return {
+            'name': 'Importar Orçamento',
+            'type': 'ir.actions.act_window',
+            'res_model': 'wizard.import.budget.to.sale',
+            'res_id': wizard.id,
+            'view_mode': 'form',
+            'target': 'new',
+        }
     
     def action_clear_budget(self):
         """Limpa o campo de seleção de todos os orçamentos.
