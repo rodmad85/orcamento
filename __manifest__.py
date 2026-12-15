@@ -5,10 +5,10 @@
     'name': 'Orçamento',
     'description': """
         Orçamento""",
-    'version': '14.0.1.0.0',
+    'version': '18.0.1.0.0',
     'license': 'AGPL-3',
-    'author': 'Madureira Ind. e Com.',
-    'website': 'www.madureira.ind.br',
+    'author': 'Madureira Ind. e Com., Odoo Community Association (OCA)',
+    'website': 'https://github.com/rodmad85/orcamento',
     'depends': [
         'sale',
         'mail',
@@ -35,7 +35,6 @@
     ],
     'assets': {
         'web.assets_backend': [
-            'sale/static/src/js/variant_mixin.js',
             'orcamento/static/src/js/bom_line_configurator.js',
         ],
     },

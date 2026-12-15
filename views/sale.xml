@@ -3,8 +3,8 @@
   -->
 
 <odoo>
-    <record id="sale_order_orcamento_tree" model="ir.ui.view">
-            <field name="name">sale.order.orcamento.tree</field>
+    <record id="sale_order_orcamento_list" model="ir.ui.view">
+            <field name="name">sale.order.orcamento.list</field>
             <field name="inherit_id" ref="sale.view_quotation_tree"/>
             <field name="model">sale.order</field>
             <field name="arch" type="xml">
@@ -25,7 +25,7 @@
             <field name="model">sale.order</field>
             <field name="priority">20</field>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='order_line']/tree/field[@name='product_id']" position="before">
+                <xpath expr="//field[@name='order_line']/list/field[@name='product_id']" position="before">
                     <button name="%(orca_tabela_act_window)d" type="action" class="oe_stat_button"  icon="fa-calculator" title="Tabela de Orçamento"/>
                 </xpath>
                 <xpath expr="//form/sheet/notebook/page[@name='order_lines']" position="after">
@@ -36,9 +36,9 @@
                         <div class="row">
                             <div class="col-6">
                                 <group>
-                                    <field name="horas_mo" attrs="{'required': [('state', '=', 'sale')]}"/>
+                                    <field name="horas_mo" required="state == 'sale'"/>
                                     <field name="valor_horas" widget="monetary"
-                                           attrs="{'required': [('state', '=', 'sale')]}"/>
+                                           required="state == 'sale'"/>
                                     <field name="valor_total_horas" widget="monetary" readonly="1"/>
                                     <field name="valor_total_hmanual"/>
                                     <field name="terceiros" widget="monetary"/>
@@ -50,20 +50,20 @@
                         <div class="row">
                             <div class="col-12">
                                 <field name="horas_total" string="Horas Previstas" nolabel="1">
-                                    <tree editable="bottom">
+                                    <list editable="bottom">
                                         <field name="funcionario"/>
                                         <field name="processo"/>
                                         <field name="htotal"/>
                                         <field name="dias" readonly="1"/>
                                         <field name="linha"/>
-                                    </tree>
+                                    </list>
                                 </field>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-12">
-                                 <field name="order_line_orca" widget="section_and_note_one2many" mode="tree,kanban" attrs="{'readonly': [('state', 'in', ('done','cancel'))]}" nolabel="1">
-                                        <tree>
+                                 <field name="order_line_orca" widget="section_and_note_one2many" mode="list,kanban" readonly="state in ('done','cancel')" nolabel="1">
+                                        <list>
                                             <field name="product_id"/>
                                             <field name="mp" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                                             <field name="mo_valor" widget="monetary" options="{'currency_field': 'currency_id'}"/>
@@ -90,9 +90,9 @@
                                             <field name="resuli" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                                             <field name="resuls" widget="monetary" options="{'currency_field': 'currency_id'}"/>
                                             <field name="currency_id" invisible="1"/>
-                                         </tree>
-                                  </field>
-                             </div>
+                                         </list>
+                                   </field>
+                              </div>
                         </div>
 
                     </page>

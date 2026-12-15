@@ -16,6 +16,6 @@ class ProductProduct(models.Model):
                     ('product_id', 'in', boms.mapped('product_id').ids),
                 ])
                 if lines:
-                    lines.modified(['custo_mp', 'custo_mp_total', 'custo_total'])
+                    lines.invalidate_recordset(['custo_mp', 'custo_mp_total', 'custo_total'])
                     lines.recompute()
         return res

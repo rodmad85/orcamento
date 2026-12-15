@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates xml:space="preserve">
+    <t t-name="orcamento.BomLineConfiguratorDialog">
+        <Dialog title="Configurar Produto" size="medium">
+            <t t-set="slots">
+                <t t-set="header">Configurar Produto</t>
+                <t t-set="footer">
+                    <button t-on-click="close" class="btn-secondary">Cancelar</button>
+                    <button t-on-click="_onConfirm" class="btn-primary">Confirmar</button>
+                </t>
+            </t>
+            <div class="js_product main_product o_product_configurator" t-attf-content="{{ contentHtml }}">
+            </div>
+        </Dialog>
+    </t>
+</templates>

@@ -8,7 +8,7 @@
                 <field name="sale_order_id" invisible="1"/>
                 <div class="oe_inline" style="width: 100%%;">
                     <field name="line_ids" nolabel="1">
-                        <tree limit="100">
+                        <list limit="100">
                             <field name="select"/>
                             <field name="name"/>
                             <field name="partner_id"/>
@@ -20,7 +20,7 @@
                             <field name="total_horas" optional="show"/>
                             <field name="total_terceiros" widget="monetary" optional="show"/>
                             <field name="total_geral" widget="monetary"/>
-                        </tree>
+                        </list>
                     </field>
                 </div>
                 <footer>

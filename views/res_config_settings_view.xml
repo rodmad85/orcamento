@@ -16,44 +16,44 @@
             <xpath expr="//div[@id='proforma_configuration']" position="after">
 
 
-                     <div class="col-12 col-lg-6 o_setting_box" data-key="orcamento">
-                            <div class="o_setting_left_pane" />
-                            <div class="o_setting_right_pane" >
-                                <label for="custo_fixo" />
-                                <field name="custo_fixo" />
-                            </div>
-
-                         <div class="o_setting_left_pane"/>
-                          <div class="o_setting_right_pane">
-                                <label for="vhora" />
-                              <field name="currency_id" invisible="1"/>
-                              <field name="vhora" />
-                          </div>
+                      <div class="col-12 col-lg-6 o_setting_box" data-key="orcamento">
+                             <div class="o_setting_left_pane" />
+                             <div class="o_setting_right_pane" >
+                                 <label for="custo_fixo" />
+                                 <field name="custo_fixo" />
+                             </div>
 
                           <div class="o_setting_left_pane"/>
-                          <div class="o_setting_right_pane" >
-                                <label for="venda" />
-                                <field name="venda" />
-                          </div>
+                           <div class="o_setting_right_pane">
+                                 <label for="vhora" />
+                               <field name="currency_id" invisible="1"/>
+                               <field name="vhora" />
+                           </div>
+
+                           <div class="o_setting_left_pane"/>
+                           <div class="o_setting_right_pane" >
+                                 <label for="venda" />
+                                 <field name="venda" />
+                           </div>
+
+                           <div class="o_setting_left_pane"/>
+                           <div class="o_setting_right_pane">
+                                 <label for="industrializacao" />
+                                 <field name="industrializacao" />
+
+                             </div>
 
                           <div class="o_setting_left_pane"/>
                           <div class="o_setting_right_pane">
-                                <label for="industrializacao" />
-                                <field name="industrializacao" />
+                             <label for="servico" />
+                             <field name="servico" />
 
-                            </div>
-
-                         <div class="o_setting_left_pane"/>
-                         <div class="o_setting_right_pane">
-                            <label for="servico" />
-                            <field name="servico" />
-
-                        </div>
-                    </div>
+                         </div>
+                     </div>
 
 <!--                            <div class="content-group mt16">-->
-<!--                               <field name="impostos" widget="section_and_note_one2many" mode="tree,kanban">-->
-<!--                                    <tree string="Impostos" editable="bottom">-->
+<!--                               <field name="impostos" widget="section_and_note_one2many" mode="list,kanban">-->
+<!--                                    <list string="Impostos" editable="bottom">-->
 <!--                                        <field name="name"/>-->
 <!--                                        <field name="icms"/>-->
 <!--                                        <field name="ipi"/>-->
@@ -64,7 +64,7 @@
 <!--                                        <field name="iss"/>-->
 <!--                                        <field name="cpp"/>-->
 <!--                                        <field name="total_imp" readonly="1"/>-->
-<!--                                    </tree>-->
+<!--                                    </list>-->
 <!--                                </field>-->
 <!--                            </div>-->
 
@@ -72,4 +72,5 @@
             </xpath>
         </field>
     </record>
+
 </odoo>

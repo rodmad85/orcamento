@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <record id="orca_purchase_list_tree" model="ir.ui.view">
-        <field name="name">orca.purchase.list.tree</field>
+    <record id="orca_purchase_list_list" model="ir.ui.view">
+        <field name="name">orca.purchase.list.list</field>
         <field name="model">orca.purchase.list</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="name"/>
                 <field name="date_order"/>
                 <field name="bom_id"/>
                 <field name="state"/>
                 <button name="action_open_lines" type="object"
                         string="Ver Itens" class="btn-primary"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -25,7 +25,7 @@
                     <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
                     <button name="action_generate_lines" type="object"
                             string="Regenerar Itens" class="btn-secondary"
-                            states="draft"/>
+                            invisible="state != 'draft'"/>
                     <button name="action_open_lines" type="object"
                             string="Ver Itens" class="btn-primary"/>
                 </header>
@@ -64,17 +64,17 @@
     <record id="orca_purchase_list_act_window" model="ir.actions.act_window">
         <field name="name">Lista de Compras</field>
         <field name="res_model">orca.purchase.list</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="help" type="html">
             <p>Lista geral de itens para compra gerada a partir das listas de materiais de orçamento.</p>
         </field>
     </record>
 
-    <record id="orca_purchase_list_line_tree" model="ir.ui.view">
-        <field name="name">orca.purchase.list.line.tree</field>
+    <record id="orca_purchase_list_line_list" model="ir.ui.view">
+        <field name="name">orca.purchase.list.line.list</field>
         <field name="model">orca.purchase.list.line</field>
         <field name="arch" type="xml">
-            <tree multi_edit="1" default_order="partner_id, product_id">
+            <list multi_edit="1" default_order="partner_id, product_id">
                 <header>
                     <button name="action_regenerate_from_lines" type="object"
                             string="Regenerar Itens" class="btn-secondary"/>
@@ -88,7 +88,7 @@
                 <field name="partner_id"/>
                 <field name="state"/>
                 <field name="purchase_list_id" optional="show"/>
-            </tree>
+            </list>
         </field>
     </record>
 

@@ -7,28 +7,28 @@
        <field name="model">orca.tabela</field>
        <field name="arch" type="xml">
           <form>
-           <div class="oe_title">
-                <h1>
-                    Tabela de Orçamento
-                </h1>
-           </div>
-            <div>
-                <h2><field name="produto"/></h2>
+            <div class="oe_title">
+                 <h1>
+                     Tabela de Orçamento
+                 </h1>
             </div>
-           <group>
+             <div>
+                 <h2><field name="produto"/></h2>
+             </div>
+            <group>
 
                 <group string="Custos">
 
                     <group>
                         <field name="readonly" invisible="1"/>
                         <field name="currency_id" invisible="1" colspan="4"/>
-                        <field name="mp" colspan="4" widget="float" attrs="{'readonly': [('readonly', '=', True)]}"/>
-                        <field name="mo" colspan="4" attrs="{'readonly': [('readonly', '=', True)]}"/>
-                        <field name="mo_valor" colspan="4" attrs="{'readonly': [('readonly', '=', True)]}"/>
+                        <field name="mp" colspan="4" widget="float" readonly="readonly"/>
+                        <field name="mo" colspan="4" readonly="readonly"/>
+                        <field name="mo_valor" colspan="4" readonly="readonly"/>
                         <field name="mo_total" readonly="1" colspan="4"/>
-                        <field name="terc" colspan="4" attrs="{'readonly': [('readonly', '=', True)]}"/>
+                        <field name="terc" colspan="4" readonly="readonly"/>
                         <field name="total" readonly="1" colspan="4"/>
-                        <field name="lucro" colspan="4" attrs="{'readonly': [('readonly', '=', True)]}"/>
+                        <field name="lucro" colspan="4" readonly="readonly"/>
                     </group>
                 </group>
 
@@ -50,7 +50,7 @@
                            <field name="impi_valor" readonly="1"/>
                            <field name="cind" readonly="1"/>
                             <field name="resuli" readonly="1"/>
-                       </group>
+                        </group>
 
                </group>
                <group string="Serviço">
@@ -67,19 +67,19 @@
 
            </group>
             <footer>
-                <button string="Salvar" class="btn-primary" type="object" name="salva_orca" attrs="{'invisible': [('readonly', '=', True)]}"/>
-                <button string="Salvar e Selecionar Preço" class="btn-primary" type="object" name="salva_select" attrs="{'invisible': [('readonly', '=', True)]}"/>
+                <button string="Salvar" class="btn-primary" type="object" name="salva_orca" invisible="readonly"/>
+                <button string="Salvar e Selecionar Preço" class="btn-primary" type="object" name="salva_select" invisible="readonly"/>
                 <button string="Cancelar" special="cancel" class="btn-default"/>
             </footer>
         </form>
        </field>
     </record>
 
-    <record id="orca_material_line_tree" model="ir.ui.view">
-        <field name="name">orca.material.line.tree</field>
+    <record id="orca_material_line_list" model="ir.ui.view">
+        <field name="name">orca.material.line.list</field>
         <field name="model">orca.material.line</field>
         <field name="arch" type="xml">
-            <tree editable="bottom" multi_edit="1">
+            <list editable="bottom" multi_edit="1">
                 <field name="sequence" widget="handle"/>
                 <field name="product_id"/>
                 <button name="action_open_bom_list" type="object" icon="fa-list" title="Lista de Materiais"/>
@@ -92,15 +92,15 @@
                 <field name="total_horas"/>
                 <field name="custo_terceiros" widget="monetary"/>
                 <field name="custo_total" widget="monetary" readonly="1"/>
-            </tree>
+            </list>
         </field>
     </record>
 
-    <record id="orca_budget_tree" model="ir.ui.view">
-        <field name="name">orca.budget.tree</field>
+    <record id="orca_budget_list" model="ir.ui.view">
+        <field name="name">orca.budget.list</field>
         <field name="model">orca.budget</field>
         <field name="arch" type="xml">
-            <tree>
+            <list>
                 <field name="name"/>
                 <field name="partner_id"/>
                 <field name="meio"/>
@@ -112,7 +112,7 @@
                 <field name="total_geral" widget="monetary" optional="show"/>
                 <field name="lista_compras_importada"/>
                 <field name="importado_vendas"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -153,7 +153,7 @@
                     <notebook>
                         <page string="Produtos">
                             <field name="material_line_ids" nolabel="1">
-                                <tree editable="bottom" multi_edit="1">
+                                <list editable="bottom" multi_edit="1">
                                     <field name="sequence" widget="handle"/>
                                     <field name="product_id"/>
                                     <button name="action_open_bom_list" type="object" icon="fa-list" title="Lista de Materiais"/>
@@ -166,7 +166,7 @@
                                     <field name="total_horas"/>
                                     <field name="custo_terceiros" widget="monetary"/>
                                     <field name="custo_total" widget="monetary" readonly="1"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -203,7 +203,7 @@
     <record id="orca_budget_act_window" model="ir.actions.act_window">
         <field name="name">Orçamentos</field>
         <field name="res_model">orca.budget</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="orca_budget_search"/>
     </record>
 
