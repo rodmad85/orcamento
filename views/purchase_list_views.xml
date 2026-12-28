@@ -25,7 +25,7 @@
                     <field name="state" widget="statusbar" statusbar_visible="draft,done"/>
                     <button name="action_generate_lines" type="object"
                             string="Regenerar Itens" class="btn-secondary"
-                            states="draft"/>
+                            invisible="state != 'draft'"/>
                     <button name="action_open_lines" type="object"
                             string="Ver Itens" class="btn-primary"/>
                 </header>

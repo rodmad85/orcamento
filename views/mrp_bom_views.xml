@@ -34,20 +34,20 @@
                 <attribute name="context">{'orcamento_template_search': parent.type == 'orcamento'}</attribute>
             </xpath>
             <xpath expr="//field[@name='bom_line_ids']/tree//field[@name='product_id']" position="after">
-                <button name="action_open_bom_line_configurator" type="object" icon="fa-cog" string="Configurar" title="Configurar" attrs="{'column_invisible': [('parent.type', '!=', 'orcamento')]}" />
+                <button name="action_open_bom_line_configurator" type="object" icon="fa-cog" string="Configurar" title="Configurar" column_invisible="parent.type != 'orcamento'" />
             </xpath>
 
             <xpath expr="//field[@name='bom_line_ids']/tree//field[@name='operation_id']" position="after">
-                <field name="medidas" attrs="{'column_invisible': [('parent.type', '!=', 'orcamento')]}" />
-                <field name="qty_available" attrs="{'column_invisible': [('parent.type', '!=', 'orcamento')]}" />
-                <field name="ultima_compra" attrs="{'column_invisible': [('parent.type', '!=', 'orcamento')]}" />
-                <field name="ultimo_fornecedor_id" attrs="{'column_invisible': [('parent.type', '!=', 'orcamento')]}" />
-                <field name="ultimo_preco_compra" attrs="{'column_invisible': [('parent.type', '!=', 'orcamento')]}" />
-                <field name="utilizar_estoque" attrs="{'column_invisible': [('parent.type', '!=', 'orcamento')]}" />
+                <field name="medidas" column_invisible="parent.type != 'orcamento'" />
+                <field name="qty_available" column_invisible="parent.type != 'orcamento'" />
+                <field name="ultima_compra" column_invisible="parent.type != 'orcamento'" />
+                <field name="ultimo_fornecedor_id" column_invisible="parent.type != 'orcamento'" />
+                <field name="ultimo_preco_compra" column_invisible="parent.type != 'orcamento'" />
+                <field name="utilizar_estoque" column_invisible="parent.type != 'orcamento'" />
             </xpath>
 
             <xpath expr="//form" position="inside">
-                <div class="oe_button_box" name="button_box" attrs="{'invisible': [('type', '!=', 'orcamento')]}">
+                <div class="oe_button_box" name="button_box" invisible="type != 'orcamento'">
                     <button name="action_open_purchase_list" type="object" class="oe_stat_button" icon="fa-shopping-cart" string="Lista de Compras" title="Lista de Compras" />
                 </div>
             </xpath>
